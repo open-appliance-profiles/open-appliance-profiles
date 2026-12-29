@@ -12,6 +12,7 @@ energy_kwh: 0.592704
 energy_source: meter
 
 # Settings
+program_category: easy_care
 temperature_c: 30
 spin_rpm: 1200
 options: []

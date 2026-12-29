@@ -14,6 +14,7 @@ energy_kwh:           # total energy
 energy_source:        # meter (reading of its energy counter) or calculated (from the curve)
 
 # Settings
+program_category:     # common English category, e.g. easy_care, see list in README.md
 temperature_c:
 spin_rpm:
 options:              # list, e.g. [extra rinse, prewash]

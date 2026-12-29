@@ -27,6 +27,10 @@ data/<type>/<manufacturer>/<model>/
 
 Example: `data/washing_machine/example-brand/wm-1234/eco-40-60_001.csv`
 
+Manufacturer, model and program are written in lowercase Latin letters and
+digits. Umlauts, accents and other scripts are transliterated (`ä` becomes
+`ae`, `é` becomes `e`), everything else becomes `-`.
+
 ## CSV format
 
 ```csv
@@ -47,6 +51,19 @@ t_s,p_w
 The templates list all fields: [device.yaml](templates/device.yaml) and
 [cycle.yaml](templates/cycle.yaml). Only a few are required. Unknown values
 stay empty.
+
+### Program names
+
+`program` is the name as printed on the appliance, in the original language.
+The optional `program_category` makes programs comparable across languages:
+
+| Appliance | Categories |
+|---|---|
+| Washing machine, dryer | `eco`, `cotton`, `easy_care`, `mixed`, `delicates`, `wool`, `quick`, `other` |
+| Dishwasher | `eco`, `auto`, `intensive`, `normal`, `quick`, `glass`, `other` |
+
+Categories only help with searching. Programs in the same category can differ
+a lot between manufacturers.
 
 ## Contributing
 

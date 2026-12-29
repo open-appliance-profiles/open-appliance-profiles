@@ -43,10 +43,28 @@ body:
     id: program
     attributes:
       label: program
-      description: As printed on the appliance
+      description: As printed on the appliance, in the original language
       placeholder: Eco 40-60
     validations:
       required: true
+  - type: dropdown
+    id: program_category
+    attributes:
+      label: program_category
+      description: Optional. Closest common category. Leave empty if unsure.
+      options:
+        - eco
+        - cotton
+        - easy_care
+        - mixed
+        - delicates
+        - wool
+        - quick
+        - auto
+        - intensive
+        - normal
+        - glass
+        - other
   - type: input
     id: meter
     attributes:

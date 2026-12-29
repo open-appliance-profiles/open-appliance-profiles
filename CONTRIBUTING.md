@@ -14,6 +14,10 @@ publish it under [CC BY 4.0](LICENSE-DATA).
 - Raw values, and no other device on the same meter
 - Measured by yourself
 
+**Program names:** Enter the name as printed on the appliance and do not
+translate it. If you can, also pick the closest
+[program category](README.md#program-names).
+
 **Privacy:** Issues and attached files are public. Timestamps show when the
 appliance was running, so replace them with seconds since start if you do not
 want to share that. Files in `data/` never contain dates, clock times or serial
