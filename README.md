@@ -3,7 +3,7 @@
 Open, community-contributed power consumption profiles of household
 appliances, recorded cycle by cycle.
 
-> **Status:** early draft. The data format may still change.
+> **Status:** early draft (format v0.1). The data format may still change.
 
 ## Why?
 
@@ -14,23 +14,43 @@ Real power curves help to:
 - simulate household loads and battery storage
 - develop appliance detection (NILM) and home automation
 
-## What is in a profile?
+## Structure
 
-- **Power curve:** CSV with seconds since start and active power in watts
-- **Metadata:** appliance type, manufacturer, model, program and meter
+```text
+data/<type>/<manufacturer>/<model>/
+  device.yaml         # the appliance
+  <program>_001.csv   # power curve of one cycle
+  <program>_001.yaml  # metadata of that cycle
+```
 
-Profiles contain raw measurements without resampling. They must not
-contain absolute timestamps, serial numbers or other personal data.
+Example: `data/washing_machine/example-brand/wm-1234/eco-40-60_001.csv`
+
+## CSV format
+
+```csv
+t_s,p_w
+0,1.2
+10,85.4
+20,2043.7
+```
+
+- `t_s`: seconds since start of the recording, first value is 0
+- `p_w`: active power in watts
+- One header row, comma as separator, point as decimal separator, UTF-8
+- Raw values, no resampling. Time steps may be irregular; each value holds
+  until the next row.
+
+## Metadata
+
+The templates list all fields: [device.yaml](templates/device.yaml) and
+[cycle.yaml](templates/cycle.yaml). Only a few are required. Unknown values
+stay empty.
 
 ## Contributing
 
-Contribution guidelines will follow once the data format is stable.
-
-## Safety
-
-Only measure with equipment rated for the appliance's continuous load.
-Never open or modify fixed wiring. Leave that to a qualified electrician.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Planned: data under CC BY 4.0, code under MIT.
+Data and metadata: [CC BY 4.0](LICENSE-DATA). Please credit "Open Appliance
+Profiles contributors" with a link to this repository.

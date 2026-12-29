@@ -1,0 +1,16 @@
+# Leave unknown values empty. Do not guess.
+
+# Required
+schema_version: "0.1"
+type:                 # washing_machine, tumble_dryer, washer_dryer, dishwasher, oven, ...
+manufacturer:
+model:                # as on the type plate, not the serial number
+
+# Optional
+year:                 # year of manufacture or purchase
+eprel_id:             # registration number in the EU product database, in quotes
+energy_class:         # as on the label, e.g. A
+rated_power_w:        # as on the type plate
+capacity_kg:          # washing machines and dryers
+heat_pump:            # true or false
+notes:

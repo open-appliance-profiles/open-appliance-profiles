@@ -1,0 +1,21 @@
+# Contributing
+
+Open an issue with the form "Submit a recording" and attach your CSV file. A
+maintainer adds it to the repository. Pull requests using the
+[templates](templates) are welcome too.
+
+**Good recordings**
+
+- One complete cycle, from just before the start until the appliance is idle
+- Active power in watts, ideally every 1 to 10 seconds or on every change
+- Raw values, and no other device on the same meter
+- Measured by yourself
+
+**Privacy:** Issues and attached files are public. Timestamps show when the
+appliance was running, so replace them with seconds since start if you do not
+want to share that. Files in `data/` never contain dates, clock times or serial
+numbers.
+
+**Safety:** Only use a meter that is rated for the appliance's continuous load.
+Never open or modify fixed wiring, e.g. for ovens and hobs. Leave that to a
+qualified electrician.

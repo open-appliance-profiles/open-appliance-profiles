@@ -1,0 +1,28 @@
+# Leave unknown values empty. Do not guess.
+
+# Required
+schema_version: "0.1"
+program:              # as printed on the appliance, in quotes, e.g. "Eco 40-60"
+meter:                # model of the meter, e.g. Shelly Plug S
+sampling:             # interval or on_change
+interval_s:           # seconds between two values, only for sampling: interval
+contributor:          # GitHub name
+
+# Totals
+duration_s:           # last t_s in the CSV
+energy_kwh:           # total energy
+energy_source:        # meter (reading of its energy counter) or calculated (from the curve)
+
+# Settings
+temperature_c:
+spin_rpm:
+options:              # list, e.g. [extra rinse, prewash]
+
+# Conditions
+load:                 # empty, half or full
+load_kg:              # dry weight, if weighed
+start_condition:      # cold, or warm if used shortly before
+water_inlet:          # cold or warm, if connected to water
+ambient_temperature_c:
+
+notes:                # anything unusual, e.g. door opened, unbalanced load
