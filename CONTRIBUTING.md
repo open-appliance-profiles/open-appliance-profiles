@@ -3,6 +3,7 @@
 Open an issue with the form "Submit a recording" and attach your CSV file. A
 maintainer adds it to the repository. Pull requests using the
 [templates](templates) are welcome too.
+
 By contributing, you confirm that you measured the data yourself and agree to
 publish it under [CC BY 4.0](LICENSE-DATA).
 

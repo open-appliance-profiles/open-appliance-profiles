@@ -1,0 +1,131 @@
+# Field names follow templates/device.yaml and templates/cycle.yaml.
+# Keep them in sync when the templates change.
+name: Submit a recording
+description: Share the power curve of one appliance cycle
+title: "Recording: <manufacturer> <model>, <program>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One form per cycle. **This issue and the attached file are public.** Timestamps in the file show when the appliance was running. Replace them with seconds since start if you do not want to share that.
+  - type: dropdown
+    id: type
+    attributes:
+      label: type
+      description: Type of appliance
+      options:
+        - washing_machine
+        - tumble_dryer
+        - washer_dryer
+        - dishwasher
+        - oven
+        - hob
+        - microwave
+        - refrigerator
+        - freezer
+        - other
+    validations:
+      required: true
+  - type: input
+    id: manufacturer
+    attributes:
+      label: manufacturer
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: model
+      description: As on the type plate, not the serial number
+    validations:
+      required: true
+  - type: input
+    id: program
+    attributes:
+      label: program
+      description: As printed on the appliance
+      placeholder: Eco 40-60
+    validations:
+      required: true
+  - type: input
+    id: meter
+    attributes:
+      label: meter
+      description: Model of the meter
+      placeholder: Shelly Plug S
+    validations:
+      required: true
+  - type: dropdown
+    id: sampling
+    attributes:
+      label: sampling
+      description: Does the meter record at a fixed interval or whenever the value changes?
+      options:
+        - interval
+        - on_change
+    validations:
+      required: true
+  - type: input
+    id: interval_s
+    attributes:
+      label: interval_s
+      description: "Seconds between two values, only for sampling: interval"
+      placeholder: "10"
+  - type: textarea
+    id: file
+    attributes:
+      label: CSV file
+      description: Drag the file into this field. Say what the columns mean if it is not obvious.
+    validations:
+      required: true
+  - type: textarea
+    id: cycle
+    attributes:
+      label: More about the cycle
+      description: Optional. Fill in what you know and leave the rest empty. Do not guess.
+      render: yaml
+      value: |
+        # Totals
+        duration_s:           # length of the recording in seconds
+        energy_kwh:           # total energy
+        energy_source:        # meter (reading of its energy counter) or calculated (from the curve)
+
+        # Settings
+        temperature_c:
+        spin_rpm:
+        options:              # list, e.g. [extra rinse, prewash]
+
+        # Conditions
+        load:                 # empty, half or full
+        load_kg:              # dry weight, if weighed
+        start_condition:      # cold, or warm if used shortly before
+        water_inlet:          # cold or warm, if connected to water
+        ambient_temperature_c:
+
+        # Individual appliance
+        unit:                 # your GitHub name plus number, e.g. githubname-1. Never the serial number
+        year:                 # year of manufacture or purchase
+
+        notes:                # anything unusual, e.g. door opened, unbalanced load
+  - type: textarea
+    id: device
+    attributes:
+      label: More about the appliance
+      description: Optional. Fill in what you know and leave the rest empty. Do not guess.
+      render: yaml
+      value: |
+        eprel_id:             # registration number in the EU product database, in quotes
+        energy_class:         # as on the label, e.g. A
+        rated_power_w:        # as on the type plate
+        capacity_kg:          # washing machines and dryers
+        heat_pump:            # true or false
+        notes:
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I measured this data myself and publish it under CC BY 4.0.
+          required: true
+        - label: The file contains no serial numbers or personal data other than the times of this recording.
+          required: true
