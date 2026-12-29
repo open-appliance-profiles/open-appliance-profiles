@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" alt="Open Appliance Profiles logo" width="120">
+
 # Open Appliance Profiles
 
 Open, community-contributed power consumption profiles of household
