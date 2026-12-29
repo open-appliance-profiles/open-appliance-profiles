@@ -1,0 +1,31 @@
+# Required
+schema_version: "0.1"
+program: "Eco 50°"
+meter: Shelly Plug M Gen3
+sampling: interval
+interval_s: 1
+contributor: LukasGugel
+
+# Totals
+duration_s: 11654.7
+energy_kwh: 0.9237
+energy_source: meter
+
+# Settings
+program_category: eco
+temperature_c: 50
+spin_rpm:
+options: []
+
+# Conditions
+load: full
+load_kg:
+start_condition: cold
+water_inlet: cold
+ambient_temperature_c: 21
+
+# Individual appliance
+unit: LukasGugel-1
+year: 2014
+
+notes:

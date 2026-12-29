@@ -1,0 +1,13 @@
+# Required
+schema_version: "0.1"
+type: dishwasher
+manufacturer: Siemens
+model: SN46N593EU/93
+
+# Optional
+eprel_id:
+energy_class: A++
+rated_power_w: 2400
+capacity_kg:
+heat_pump:
+notes: Type SD6P1S, rated power 2.0 - 2.4 kW on the type plate, 14 place settings, energy class on the old EU label (A+++ to D)

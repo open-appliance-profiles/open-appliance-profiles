@@ -4,6 +4,7 @@
 
 | Type | Appliance | Program | Duration | Energy | Peak |
 |---|---|---|--:|--:|--:|
+| dishwasher | Siemens SN46N593EU/93 | [Eco 50°, 50 °C](dishwasher/siemens/sn46n593eu-93/eco-50_001.csv) | 3 h 14 min | 0.924 kWh | 2,199 W |
 | washing machine | Siemens WM14VMFCB9/01 | [Pflegeleicht, 30 °C](washing_machine/siemens/wm14vmfcb9-01/pflegeleicht_001.csv) | 2 h 33 min | 0.593 kWh | 2,176 W |
 
 <!-- table:end -->
