@@ -16,7 +16,7 @@ publish it under [CC BY 4.0](LICENSE-DATA).
 
 **Program names:** Enter the name as printed on the appliance and do not
 translate it. If you can, also pick the closest
-[program category](README.md#program-names).
+[program category](data/README.md#program-names).
 
 **Privacy:** Issues and attached files are public. Timestamps show when the
 appliance was running, so replace them with seconds since start if you do not

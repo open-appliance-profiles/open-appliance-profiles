@@ -2,10 +2,14 @@
 
 # Open Appliance Profiles
 
-Open, community-contributed power consumption profiles of household
-appliances, recorded cycle by cycle.
+**How much power does a washing machine draw, and when?** This is an open
+dataset of real load profiles: power curves of washing machines, dishwashers,
+dryers and other household appliances, measured with smart plugs, one CSV file
+per cycle.
 
-> **Status:** early draft (format v0.1). The data format may still change.
+![Power curve of a washing machine cycle](assets/example.svg)
+
+**[Browse all recordings](data/README.md)**
 
 ## Why?
 
@@ -16,60 +20,21 @@ Real power curves help to:
 - simulate household loads and battery storage
 - develop appliance detection (NILM) and home automation
 
-## Structure
+## Add your appliance
 
-```text
-data/<type>/<manufacturer>/<model>/
-  device.yaml         # the appliance
-  <program>_001.csv   # power curve of one cycle
-  <program>_001.yaml  # metadata of that cycle
-```
+Got a smart plug that measures power? Record one cycle and
+[submit it with this form](https://github.com/open-appliance-profiles/open-appliance-profiles/issues/new?template=recording.yml).
+You do not need to know Git. [CONTRIBUTING.md](CONTRIBUTING.md) explains what
+makes a good recording.
 
-Example: `data/washing_machine/example-brand/wm-1234/eco-40-60_001.csv`
+## Use the data
 
-Manufacturer, model and program are written in lowercase Latin letters and
-digits. Umlauts, accents and other scripts are transliterated (`ä` becomes
-`ae`, `é` becomes `e`), everything else becomes `-`.
-
-## CSV format
-
-```csv
-t_s,p_w
-0,1.2
-10,85.4
-20,2043.7
-```
-
-- `t_s`: seconds since start of the recording, first value is 0
-- `p_w`: active power in watts
-- One header row, comma as separator, point as decimal separator, UTF-8
-- Raw values, no resampling. Time steps may be irregular; each value holds
-  until the next row.
-
-## Metadata
-
-The templates list all fields: [device.yaml](templates/device.yaml) and
-[cycle.yaml](templates/cycle.yaml). Only a few are required. Unknown values
-stay empty.
-
-### Program names
-
-`program` is the name as printed on the appliance, in the original language.
-The optional `program_category` makes programs comparable across languages:
-
-| Appliance | Categories |
-|---|---|
-| Washing machine, dryer | `eco`, `cotton`, `easy_care`, `mixed`, `delicates`, `wool`, `quick`, `other` |
-| Dishwasher | `eco`, `auto`, `intensive`, `normal`, `quick`, `glass`, `other` |
-
-Categories only help with searching. Programs in the same category can differ
-a lot between manufacturers.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Each curve is a plain CSV file with seconds since start and watts. Details are
+in the [format description](data/README.md#format), which is still an early
+draft (v0.1).
 
 ## License
 
 Data and metadata: [CC BY 4.0](LICENSE-DATA). Please credit "Open Appliance
-Profiles contributors" with a link to this repository.
+Profiles contributors" with a link to this repository. Code in `tools/`:
+[MIT](tools/LICENSE).
