@@ -25,4 +25,8 @@ start_condition:      # cold, or warm if used shortly before
 water_inlet:          # cold or warm, if connected to water
 ambient_temperature_c:
 
+# Individual appliance
+unit:                 # contributor plus number of machine (if multiple are available), e.g. githubname-1. Never the serial number
+year:                 # year of manufacture or purchase
+
 notes:                # anything unusual, e.g. door opened, unbalanced load
