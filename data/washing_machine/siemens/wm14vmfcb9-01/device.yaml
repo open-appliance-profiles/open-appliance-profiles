@@ -1,0 +1,13 @@
+# Required
+schema_version: "0.1"
+type: washing_machine
+manufacturer: Siemens
+model: WM14VMFCB9/01
+
+# Optional
+eprel_id:
+energy_class:
+rated_power_w:
+capacity_kg: 9
+heat_pump:
+notes: iQ700 series, front loader, max. spin speed 1400 rpm

@@ -1,0 +1,30 @@
+# Required
+schema_version: "0.1"
+program: "Pflegeleicht"
+meter: Shelly Plug M Gen3
+sampling: interval
+interval_s: 1
+contributor: LukasGugel
+
+# Totals
+duration_s: 9174.1
+energy_kwh: 0.592704
+energy_source: meter
+
+# Settings
+temperature_c: 30
+spin_rpm: 1200
+options: []
+
+# Conditions
+load: full
+load_kg:
+start_condition:
+water_inlet: cold
+ambient_temperature_c:
+
+# Individual appliance
+unit: LukasGugel-1
+year: 2021
+
+notes:
