@@ -123,6 +123,7 @@ body:
         # Individual appliance
         unit:                 # your GitHub name plus number, e.g. githubname-1. Never the serial number
         year:                 # year of manufacture or purchase
+        recorded_year:        # year of this recording, only the year, e.g. 2026
 
         notes:                # anything unusual, e.g. door opened, unbalanced load
   - type: textarea

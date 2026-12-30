@@ -13,12 +13,22 @@ per cycle.
 
 ## Why?
 
-Energy labels tell you how much energy a cycle uses, but not *when*.
+Energy labels are based on standard tests, often of a single eco program, and
+do not show *when* the energy is used.
 Real power curves help to:
 
+- see what appliances really use at home, including programs the energy label
+  does not cover
 - match appliance cycles to solar production, e.g. balcony PV
 - simulate household loads and battery storage
 - develop appliance detection (NILM) and home automation
+- spot unusual behavior, e.g. a failing heating element, by comparing your
+  appliance with others of the same model
+
+**Why not just measure at home?** For your own appliance, you should. Shared
+curves add what a single household cannot: a reference when you have no
+earlier measurement of your own, a look at appliances before you buy them, and
+enough variety to develop methods that work beyond one home.
 
 ## Add your appliance
 

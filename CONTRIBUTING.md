@@ -20,8 +20,9 @@ translate it. If you can, also pick the closest
 
 **Privacy:** Issues and attached files are public. Timestamps show when the
 appliance was running, so replace them with seconds since start if you do not
-want to share that. Files in `data/` never contain dates, clock times or serial
-numbers.
+want to share that. Files in `data/` never contain exact dates, clock times or
+serial numbers. The optional `recorded_year` holds only the year, so that
+recordings can show how consumption changes as an appliance ages.
 
 **Safety:** Only use a meter that is rated for the appliance's continuous load.
 Never open or modify fixed wiring, e.g. for ovens and hobs. Leave that to a

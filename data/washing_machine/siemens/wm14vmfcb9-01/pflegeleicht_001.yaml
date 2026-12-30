@@ -27,5 +27,6 @@ ambient_temperature_c: 22
 # Individual appliance
 unit: LukasGugel-1
 year: 2021
+recorded_year: 2026
 
 notes:
