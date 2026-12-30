@@ -1,0 +1,32 @@
+# Required
+schema_version: "0.1"
+program: "Pflegeleicht"
+meter: Shelly Outdoor Plug S Gen3
+sampling: interval
+interval_s: 1
+contributor: LukasGugel
+
+# Totals
+duration_s: 9297.1
+energy_kwh: 0.5662
+energy_source: meter
+
+# Settings
+program_category: easy_care
+temperature_c: 30
+spin_rpm: 1200
+options: []
+
+# Conditions
+load: full
+load_kg:
+start_condition: cold
+water_inlet: cold
+ambient_temperature_c: 22
+
+# Individual appliance
+unit: LukasGugel-1
+year: 2021
+recorded_year: 2026
+
+notes: Drum about 75 % full (estimate), possibly slightly less than in pflegeleicht_001. Ambient temperature is also an estimate.
