@@ -18,7 +18,7 @@ spin_rpm:
 options: []
 
 # Conditions
-load:
+load: full
 load_kg:
 start_condition: cold
 water_inlet: cold
@@ -29,4 +29,4 @@ unit: LukasGugel-1
 year: 2014
 recorded_year: 2026
 
-notes: The program picks a temperature between 45 and 65 °C. Recording trimmed after the appliance switched itself off (0 W). Ambient temperature is approximate.
+notes: Dishes only lightly soiled. The program picks a temperature between 45 and 65 °C. Recording trimmed after the appliance switched itself off (0 W). Ambient temperature is approximate.
