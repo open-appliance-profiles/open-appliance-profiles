@@ -1,4 +1,4 @@
-"""Check all recordings, then update the table in data/README.md and the chart.
+"""Check all recordings, then update the table in data/README.md and all charts.
 
 Usage:
     pip install pyyaml
@@ -10,10 +10,11 @@ Nothing is written if a recording has errors. Warnings do not stop the run.
 import re
 import sys
 import unicodedata
-from html import escape
 from pathlib import Path
 
 import yaml
+
+from plot_recording import duration_text, energy_kwh, program_label, recording_chart
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -90,11 +91,6 @@ def read_curve(path):
     return curve
 
 
-def energy_kwh(curve):
-    """Each value holds until the next row."""
-    return sum(p * (t2 - t1) for (t1, p), (t2, _) in zip(curve, curve[1:])) / 3.6e6
-
-
 def number(meta, key, name):
     value = meta.get(key)
     if value is None:
@@ -110,6 +106,9 @@ def load_recordings():
     for path in sorted(DATA.glob("*/*/*/*.yaml")):
         if path.name != "device.yaml" and not path.with_suffix(".csv").exists():
             errors.append(f"{path.relative_to(ROOT)}: CSV file is missing")
+    for path in sorted(DATA.rglob("*.svg")):
+        if not path.with_suffix(".csv").exists():
+            warnings.append(f"{path.relative_to(ROOT)}: chart without CSV file, please delete")
 
     for path in sorted(DATA.rglob("*.csv")):
         name = path.relative_to(ROOT)
@@ -159,91 +158,26 @@ def load_recordings():
     return recordings
 
 
-def program_label(cycle):
-    temperature = cycle.get("temperature_c")
-    return str(cycle["program"]) + (f", {temperature} °C" if temperature is not None else "")
-
-
 def table(recordings):
     lines = [
-        "| Type | Appliance | Program | Duration | Energy | Peak |",
-        "|---|---|---|--:|--:|--:|",
+        "| Type | Appliance | Program | Duration | Energy | Peak | Data |",
+        "|---|---|---|--:|--:|--:|---|",
     ]
     for r in recordings:
         device, cycle = r["device"], r["cycle"]
-        minutes = round(r["curve"][-1][0] / 60)
         peak = max(p for _, p in r["curve"])
-        link = r["path"].relative_to(DATA).as_posix()
+        data = r["path"].relative_to(DATA)
         cells = [
             device["type"].replace("_", " "),
             f"{device['manufacturer']} {device['model']}",
-            f"[{program_label(cycle)}]({link})",
-            f"{minutes // 60} h {minutes % 60:02d} min",
+            f"[{program_label(cycle)}]({data.with_suffix('.svg').as_posix()})",
+            duration_text(r["curve"][-1][0]),
             f"{r['energy']:.3f} kWh",
             f"{peak:,.0f} W",
+            f"[CSV]({data.as_posix()})",
         ]
         lines.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
     return "\n".join(lines)
-
-
-def tick_step(maximum, steps):
-    return next((s for s in steps if maximum / s <= 6), steps[-1])
-
-
-def chart(recording):
-    width, height = 800, 320
-    left, right, top, bottom = 64, 24, 56, 44
-    plot_w, plot_h = width - left - right, height - top - bottom
-    curve = recording["curve"]
-    t_max = curve[-1][0]
-    peak = max(p for _, p in curve)
-    p_step = tick_step(peak, [10, 20, 50, 100, 200, 500, 1000, 2000])
-    p_max = (int(peak // p_step) + 1) * p_step
-    m_step = tick_step(t_max / 60, [5, 10, 15, 30, 60, 120, 240])
-
-    def x(t):
-        return left + t / t_max * plot_w
-
-    def y(p):
-        return top + plot_h - max(p, 0) / p_max * plot_h
-
-    # Keep the lowest and highest value per pixel, so that no peak gets lost.
-    buckets = {}
-    for t, p in curve:
-        buckets.setdefault(int(x(t)), []).append((t, p))
-    points = []
-    for values in buckets.values():
-        low = min(values, key=lambda v: v[1])
-        high = max(values, key=lambda v: v[1])
-        points += sorted({low, high})
-    line = " ".join(f"{x(t):.1f},{y(p):.1f}" for t, p in points)
-
-    device = recording["device"]
-    title = escape(f"{device['manufacturer']} {device['model']}: {program_label(recording['cycle'])}")
-    kind = escape(device["type"].replace("_", " ").capitalize())
-    base = top + plot_h
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" font-family="system-ui, -apple-system, Segoe UI, '
-        f'Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">',
-        f"<title>{title}, power in watts over time</title>",
-        f'<rect width="{width}" height="{height}" rx="8" fill="#fcfcfb"/>',
-        f'<text x="{left}" y="24" font-size="15" font-weight="600" fill="#0b0b0b">{title}</text>',
-        f'<text x="{left}" y="43">{kind}, power in watts, {recording["energy"]:.2f} kWh in total</text>',
-    ]
-    for p in range(0, p_max + 1, p_step):
-        color = "#a5a49f" if p == 0 else "#e6e5e1"
-        out.append(f'<path d="M{left} {y(p):.1f}H{width - right}" stroke="{color}"/>')
-        out.append(f'<text x="{left - 8}" y="{y(p) + 4.5:.1f}" text-anchor="end">{p:,}</text>')
-    for m in range(0, int(t_max / 60) + 1, m_step):
-        out.append(f'<text x="{x(m * 60):.1f}" y="{base + 20}" text-anchor="middle">{m}</text>')
-    out += [
-        f'<text x="{width - right}" y="{base + 36}" text-anchor="end">Minutes since start</text>',
-        f'<polygon points="{left},{base} {line} {width - right},{base}" fill="#0E6B62" fill-opacity="0.12"/>',
-        f'<polyline points="{line}" fill="none" stroke="#0E6B62" stroke-width="1.5" stroke-linejoin="round"/>',
-        "</svg>",
-    ]
-    return "\n".join(out) + "\n"
 
 
 def main():
@@ -268,8 +202,12 @@ def main():
     OVERVIEW.write_text(
         f"{before}{TABLE_START}\n\n{table(recordings)}\n\n{TABLE_END}{after}", encoding="utf-8"
     )
-    CHART.write_text(chart(example), encoding="utf-8")
-    print(f"{len(recordings)} recording(s) checked, table and chart updated")
+    for r in recordings:
+        svg = recording_chart(r["curve"], r["device"], r["cycle"])
+        r["path"].with_suffix(".svg").write_text(svg, encoding="utf-8")
+        if r is example:
+            CHART.write_text(svg, encoding="utf-8")
+    print(f"{len(recordings)} recording(s) checked, table and charts updated")
     return 0
 
 
