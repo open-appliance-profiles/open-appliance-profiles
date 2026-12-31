@@ -1,0 +1,32 @@
+# Required
+schema_version: "0.1"
+program: "Auto 45-65°"
+meter: Shelly Plug M Gen3
+sampling: interval
+interval_s: 1
+contributor: LukasGugel
+
+# Totals
+duration_s: 6062.3
+energy_kwh: 0.8432
+energy_source: meter
+
+# Settings
+program_category: auto
+temperature_c:
+spin_rpm:
+options: []
+
+# Conditions
+load:
+load_kg:
+start_condition: cold
+water_inlet: cold
+ambient_temperature_c: 22
+
+# Individual appliance
+unit: LukasGugel-1
+year: 2014
+recorded_year: 2026
+
+notes: The program picks a temperature between 45 and 65 °C. Recording trimmed after the appliance switched itself off (0 W). Ambient temperature is approximate.
