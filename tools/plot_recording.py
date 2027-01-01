@@ -18,7 +18,16 @@ from pathlib import Path
 import yaml
 
 WIDTH, HEIGHT = 800, 380
-LEFT, RIGHT, TOP, BOTTOM = 80, 24, 116, 52
+LEFT, RIGHT, TOP, BOTTOM = 80, 24, 116, 56
+
+# Time axis in minutes: longest recording, step between labels, long and short ticks
+TIME_STEPS = [
+    (20, 1, 1, 1),
+    (250, 10, 5, 1),
+    (750, 30, 10, 5),
+    (1500, 120, 60, 10),
+    (float("inf"), 1440, 720, 120),
+]
 
 
 def energy_kwh(curve):
@@ -48,7 +57,8 @@ def chart(curve, title, subtitle, energy):
     peak = max(p for _, p in curve)
     p_step = tick_step(peak, [10, 20, 50, 100, 200, 500, 1000, 2000])
     p_max = (int(peak // p_step) + 1) * p_step
-    m_step = tick_step(t_max / 60, [1, 2, 5, 10, 15, 30, 60, 120, 240])
+    minutes = int(t_max / 60)
+    label_step, long_step, short_step = next(s[1:] for s in TIME_STEPS if t_max / 60 <= s[0])
 
     def x(t):
         return LEFT + t / t_max * plot_w
@@ -92,10 +102,17 @@ def chart(curve, title, subtitle, energy):
         color = "#a5a49f" if p == 0 else "#e6e5e1"
         out.append(f'<path d="M{LEFT} {y(p):.1f}H{WIDTH - RIGHT}" stroke="{color}"/>')
         out.append(f'<text x="{LEFT - 8}" y="{y(p) + 4.5:.1f}" text-anchor="end">{p:,}</text>')
-    for m in range(0, int(t_max / 60) + 1, m_step):
-        out.append(f'<text x="{x(m * 60):.1f}" y="{base + 20}" text-anchor="middle">{m}</text>')
+    short = "".join(
+        f"M{x(m * 60):.1f} {base}v4" for m in range(0, minutes + 1, short_step) if m % long_step
+    )
+    long = "".join(f"M{x(m * 60):.1f} {base}v8" for m in range(0, minutes + 1, long_step))
+    if short:
+        out.append(f'<path d="{short}" stroke="#a5a49f" stroke-width="0.75"/>')
+    out.append(f'<path d="{long}" stroke="#52514e" stroke-width="1.5"/>')
+    for m in range(0, minutes + 1, label_step):
+        out.append(f'<text x="{x(m * 60):.1f}" y="{base + 23}" text-anchor="middle">{m}</text>')
     out += [
-        f'<text x="{LEFT + plot_w / 2:.1f}" y="{base + 42}" text-anchor="middle">Time in min</text>',
+        f'<text x="{LEFT + plot_w / 2:.1f}" y="{base + 45}" text-anchor="middle">Time in min</text>',
         f'<text transform="translate(22 {TOP + plot_h / 2:.1f}) rotate(-90)" '
         f'text-anchor="middle">Power in W</text>',
         f'<polygon points="{LEFT},{base} {line} {WIDTH - RIGHT},{base}" fill="#0E6B62" fill-opacity="0.12"/>',
